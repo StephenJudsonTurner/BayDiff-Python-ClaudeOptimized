@@ -1,0 +1,57 @@
+{
+
+	"dataFile":"synthetic_data_with_noise.xlsx",
+
+	"sheetName":"",
+	
+	"outputFolder":"",
+	
+	"element":"Fo",
+	
+	"elementUncertainty":0.03,
+
+	"plotResults":false,
+
+	"writePlotsToDisk":false,
+	
+	"writeStatsToDisk":false,
+	
+	"mcmcSettings":{
+		"totalSteps":5e5,
+		"nWalkers":150,
+		"thin":2,
+		"burnfrac":0.2,
+		"badChainCutoffP":1e5
+	},
+	
+	"nominal":{
+		"duration":10
+	},
+	
+	"priors":{
+		"UniformBounds":{
+			"p":[2.0E+7,1.1E+8,"absolute"],
+			"duration":[1,500,"absolute"],
+			"fO2":[0.0001,0.0015,"absolute"],
+			"T":[-50,50,"relative"],
+			"rim":[-4,4,"relative"],
+			"core":[-4,4,"relative"]
+		},
+		"Gaussian":{
+			"stdv":{
+				"fO2":[0.1,"relative"],	
+				"T":[13,"absolute"]	
+			}
+		},
+		"UniformGaussianTails":{
+			"p":[-20e6,20e6,4e6,"relative"]
+		}
+	},
+
+	"diffusivityCoefficentFilename":"diffusivitycoefficients.csv",
+
+	"doNotEstimate":["k1","k2","k3","k4","k5","k6","alpha","beta","gamma"],
+	
+	"log10params":[""]
+		
+}
